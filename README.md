@@ -2,26 +2,16 @@
 
 **Plataforma para gestionar la alimentación del hogar de forma responsable, organizada, saludable y sostenible, conectando al usuario con el comercio local.**
 
-> Proyecto Intermodular · 2º DAM · Curso 2026/2027
-
----
-
-## 🎥 Vídeo de presentación
-
-👉 **[Ver vídeo de presentación](https://youtu.be/PENDIENTE)**
+> Proyecto Intermodular · 2.º DAM · IES San Vicente · Curso 2026/2027
 
 ---
 
 ## 📌 Descripción
 
-M.I.G.A. ayuda a planificar la alimentación diaria, reducir el desperdicio y apoyar a los productores locales. Las aplicaciones actuales organizan recetas o dietas, pero no contemplan la sostenibilidad ni la conexión con el comercio de proximidad.
+M.I.G.A. está formado por dos aplicaciones conectadas a una misma API y base de datos:
 
-La aplicación integra cuatro módulos:
-
-- 🥫 **Despensa e inventario:** control de stock, caducidades, historial de compras y gastos.
-- 📍 **Buscador de proximidad:** pequeños productores, mercados municipales y comercios tradicionales, priorizando producto local y de temporada.
-- 🛒 **Pedidos y listas de la compra:** listas dinámicas y encargos con recogida en tienda o envío a domicilio.
-- 📅 **Planificador de recetas:** recetas editables y compartibles vinculadas a un calendario semanal.
+- 📱 **App móvil (consumidores):** despensa con control de caducidades, recetas y menú semanal, lista de la compra automática y pedidos a comercios de la zona.
+- 🖥️ **App de escritorio (comercios):** catálogo con precios, ofertas y existencias, gestión de pedidos recibidos con resguardo en PDF y ficha de clientes. El administrador valida los comercios desde esta misma app.
 
 ---
 
@@ -35,22 +25,36 @@ La aplicación integra cuatro módulos:
 
 ---
 
-## 🛠️ Stack tecnológico (Pendiente confirmacion)
+## 🛠️ Stack tecnológico
 
-| Capa | Tecnologías |
+| Capa | Tecnologías | Módulo |
+|---|---|---|
+| App de escritorio (comercios) | C# · .NET 10 · WPF · XAML · MVVM | DI |
+| App móvil (consumidores) | Kotlin · Jetpack Compose · Android 8.0+ | PMDM |
+| Backend y servicios | ASP.NET Core Web API (.NET 10) · JWT | PSP |
+| Base de datos y ORM | PostgreSQL 18 · Entity Framework Core 10 · Npgsql | AD |
+| Gestión comercial (opcional) | Odoo | SGE |
+| Gestión y diseño | Git · GitHub · GitHub Projects · Figma | Transversal |
+
+---
+
+## 📄 Documentación
+
+| Entregable | Enlace |
 |---|---|
-| Interfaz (DI) | C# · .NET 10 · WPF · XAML · MVVM |
-| Persistencia (AD) | PostgreSQL · Entity Framework Core |
-| Servicios (PSP) | ASP.NET Core Web API · JWT |
-| Gestión | Git · GitHub · GitHub Projects · Figma |
+| Memoria técnica (cap. 3 y 4) | [docs/memoria](docs/memoria) |
+| Análisis del sistema | [docs/analisis](docs/analisis) |
+| Diseño (arquitectura, datos, UML, API) | [docs/diseno](docs/diseno) |
+| Esquema SQL | [docs/database/schema.sql](docs/database/schema.sql) |
+| Prototipo interactivo | [Figma](https://www.figma.com/design/QUSiFxdFYDoGuDzL3rjvwC) |
 
 ---
 
 ## 🌿 Flujo de ramas
 
-- `main` → código estable. Protegida: solo se actualiza mediante Pull Request aprobada.
+- `main` → versión estable de cada entrega. Protegida: solo se actualiza mediante Pull Request.
 - `develop` → rama de integración.
-- `feature/<nombre-tarea>` → una rama por issue, se fusiona en `develop` mediante Pull Request.
+- `feature/<tarea>` · `docs/<tarea>` · `fix/<tarea>` → una rama por issue, se fusiona en `develop` mediante Pull Request con `Closes #N`.
 
 Los commits siguen **Conventional Commits** (`feat:`, `fix:`, `docs:`, `chore:`, `test:`, `refactor:`).
 
@@ -59,4 +63,5 @@ Los commits siguen **Conventional Commits** (`feat:`, `fix:`, `docs:`, `chore:`,
 ## 📋 Gestión del proyecto
 
 - **Tablero Kanban:** [Tablero de Desarrollo - M.I.G.A.](https://github.com/users/vkiter/projects/3)
-- **Issues:** redactadas como historias de usuario con criterios de aceptación.
+- **Issues:** tareas por bloque e historias de usuario con criterios de aceptación (Dado–Cuando–Entonces).
+- **Milestones:** una por bloque de entrega y por sprint.
